@@ -1,0 +1,734 @@
+---
+title: "ohpmrc-三方依赖管理工具（ohpm）-命令行工具"
+source: "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc"
+author:
+published:
+created: 2025-11-01
+description: "ohpmrc ohpm配置文件。 描述ohpm从命令行和.ohpmrc文件中获取其配置内容。ohpm config命令可用于修改用户级.ohpmrc文件的内容。  文件项目级配置文件：/path/……欲了解更多信息欢迎访问华为HarmonyOS开发者官网"
+tags:
+  - "clippings"
+---
+ohpm配置文件。
+
+## 描述
+
+ohpm从命令行和.ohpmrc文件中获取其配置内容。ohpm config命令可用于修改用户级.ohpmrc文件的内容。
+
+## 文件
+
+- 项目级配置文件：/path/to/my/project/.ohpmrc
+- 用户级配置文件：~/.ohpm/.ohpmrc
+- 所有 ohpm 配置文件均是 ini 格式：<key>= <value> 的参数列表
+
+注意
+
+- 命令行工具会优先读取项目级的配置文件。如果缺少某些配置项，将从用户级配置文件中读取缺失的配置项信息。
+- 在工程任意子目录下执行ohpm命令，都可以读取到项目级的.ohpmrc配置。
+
+## 注释
+
+.ohpmrc 文件中以"#"或";"字符为注释符。
+
+## 更新配置
+
+执行如下命令可设置用户级配置：
+
+收起
+
+自动换行
+
+深色代码主题
+
+复制
+
+```
+ohpm config set key value
+```
+
+## 默认配置项
+
+<table><thead><tr><th align="left" width="7.929207079292072%"><p><strong>配置项</strong></p></th><th align="left" width="13.818618138186183%"><p><strong>字段名称</strong></p></th><th align="left" width="14.988501149885018%"><p><strong>字段说明</strong></p></th><th align="left" width="12.258774122587743%"><p><strong>字段类型</strong></p></th><th align="left" width="14.608539146085395%"><p><strong>默认值</strong></p></th><th align="left" width="36.39636036396361%"><p><strong>备注</strong></p></th></tr></thead><tbody><tr><td rowspan="2" width="7.929207079292072%"><p><strong>仓库设置</strong></p></td><td width="13.818618138186183%"><p>registry</p></td><td width="14.988501149885018%"><p>下载仓库</p></td><td width="12.258774122587743%"><p>字符串</p></td><td width="14.608539146085395%"><p>https://ohpm.openharmony.cn/ohpm/</p></td><td width="36.39636036396361%"><p>支持配置多个仓库地址，以英文逗号分隔。系统将按照配置的先后顺序依次检索这些仓库，直到成功下载目标包。例如：当需要下载包a时，会优先从第一个配置的仓库地址查找，若未找到则自动尝试下一个仓库，依此类推。</p></td></tr><tr><td><p>@group:registry</p></td><td><p>指定仓库</p></td><td><p>字符串</p></td><td><p>""</p></td><td><p>根据group指定组织的仓库地址。支持配置多个仓库地址，以英文逗号间隔，且优先级大于registry配置，系统将按照配置的先后顺序依次检索这些仓库，直到成功下载目标包。</p></td></tr><tr><td rowspan="2" width="7.929207079292072%"><p><strong>发布设置</strong></p></td><td width="13.818618138186183%"><p>publish_registry</p></td><td width="14.988501149885018%"><p>发布仓库</p></td><td width="12.258774122587743%"><p>字符串</p></td><td width="14.608539146085395%"><p>https://ohpm.openharmony.cn/ohpm/</p></td><td width="36.39636036396361%"><p>配置发布的仓库地址，仅支持配置一个仓库地址。</p></td></tr><tr><td><p>publish_id</p></td><td><p>用户发布号</p></td><td><p>字符串</p></td><td><p>""</p></td><td><p>用户发布号，用来发布三方库，全局唯一。</p></td></tr><tr><td rowspan="3" width="7.929207079292072%"><p><strong>路径设置</strong></p></td><td width="13.818618138186183%"><p>cache</p></td><td width="14.988501149885018%"><p>缓存路径</p></td><td width="12.258774122587743%"><p>字符串</p></td><td width="14.608539146085395%"><p>~/.ohpm/cache</p></td><td width="36.39636036396361%"><p>-</p></td></tr><tr><td><p>key_path</p></td><td><p>私钥路径</p></td><td><p>字符串</p></td><td><p>""</p></td><td><p>利用ssh-keygen工具生成的私钥的放置路径地址。</p></td></tr><tr><td><p>crypto_path</p></td><td><p>加密组件路径</p></td><td><p>字符串</p></td><td><p>""</p></td><td><p>加密组件路径地址。详情请见： <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section18322038185010">crypto_path</a> 。</p></td></tr><tr><td rowspan="6" width="7.929207079292072%"><p><strong>网络设置</strong></p></td><td width="13.818618138186183%"><p>no_proxy</p></td><td width="14.988501149885018%"><p>不使用proxy代理</p></td><td width="12.258774122587743%"><p>字符串</p></td><td width="14.608539146085395%"><p>""</p></td><td width="36.39636036396361%"><p>配置不使用代理的仓库地址，可配置多个，以英文逗号间隔；值可以是域名或者ip，支持二级域名通配符*（例如：*.huawei.com）。</p></td></tr><tr><td><p>http_proxy</p></td><td><p>http代理</p></td><td><p>字符串</p></td><td><p>""</p></td><td><p>支持用户名和密码的网络代理，特殊字符需要转义。示例：http://proxy_server:port、http://username:password@proxy_server:port。</p></td></tr><tr><td><p>https_proxy</p></td><td><p>https代理</p></td><td><p>字符串</p></td><td><p>""</p></td><td><p>支持用户名和密码的网络代理，特殊字符需要转义。示例：https://proxy_server:port、http://username:password@proxy_server:port。</p></td></tr><tr><td><p>strict_ssl</p></td><td><p>ssl校验</p></td><td><p>布尔</p></td><td><p>true</p></td><td><p>默认值为true，校验https证书；若配置为false，则不校验https证书。</p></td></tr><tr><td><p>ca_files</p></td><td><p>ca证书路径</p></td><td><p>字符串</p></td><td><p>""</p></td><td><p>strict_ssl=true时校验服务端证书需要的ca证书放置路径，可以放置多个证书路径，以英文逗号间隔。详情请见： <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#zh-cn_topic_0000001792216397_ca%E8%AF%81%E4%B9%A6%E8%8E%B7%E5%8F%96%E5%8F%8A%E9%85%8D%E7%BD%AE">CA证书获取及配置</a> 。</p></td></tr><tr><td><p>fetch_timeout</p></td><td><p>请求超时时间</p></td><td><p>数值</p></td><td><p>60000</p></td><td><p>取值范围：[10000，360000]，单位为毫秒。如果设置的fetch_timeout值不在取值范围内，则默认为：60000。</p></td></tr><tr><td rowspan="3" width="7.929207079292072%"><p><strong>并发设置</strong></p></td><td width="13.818618138186183%"><p>max_concurrent</p></td><td width="14.988501149885018%"><p>最大并发量</p></td><td width="12.258774122587743%"><p>数值</p></td><td width="14.608539146085395%"><p>50</p></td><td width="36.39636036396361%"><p>取值范围：[1, 200]，设置每个模块在安装时允许的最大并发量。</p></td></tr><tr><td><p>retry_times</p></td><td><p>出错重试次数</p></td><td><p>数值</p></td><td><p>1</p></td><td><p>取值范围：[0, 5], 针对白名单内的异常，程序会按配置重试指定次数，白名单有：</p><ul><li>ECONNRESET：连接被对端重置</li><li>ECONNREFUSED：连接被服务器拒绝</li><li>ETIMEDOUT：连接超时</li><li>RESPONSETIMEOUT：响应超时</li><li>TARBADARCHIVE：包格式异常</li></ul></td></tr><tr><td><p>retry_interval</p></td><td><p>出错重试间隔时间</p></td><td><p>数值</p></td><td><p>1000</p></td><td><p>取值范围：[1000, 60000], 单位毫秒。</p></td></tr><tr><td rowspan="2" width="7.929207079292072%"><p><strong>依赖冲突设置</strong></p></td><td width="13.818618138186183%"><p>resolve_conflict</p></td><td width="14.988501149885018%"><p>开启自动解决依赖版本冲突功能</p></td><td width="12.258774122587743%"><p>布尔</p></td><td width="14.608539146085395%"><p>true</p></td><td width="36.39636036396361%"><p>默认开启。当设置为true或缺省时，ohpm会自动处理依赖版本冲突，详情请见： <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section368717475562">resolve_conflict</a> 。</p></td></tr><tr><td><p>resolve_conflict_strict</p></td><td><p>开启严格模式依赖冲突处理功能</p></td><td><p>布尔</p></td><td><p>false</p></td><td><p>默认关闭。当设置为true时，ohpm会按照严格模式处理依赖版本冲突，详情请见： <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1942983310492">resolve_conflict_strict</a> 。</p></td></tr><tr><td width="7.929207079292072%"><p><strong>安全设置</strong></p></td><td width="13.818618138186183%"><p>key_passphrase</p></td><td width="14.988501149885018%"><p>已加密的私钥密码</p></td><td width="12.258774122587743%"><p>字符串</p></td><td width="14.608539146085395%"><p>""</p></td><td width="36.39636036396361%"><p>默认为空，使用加密命令将私钥密码加密，执行涉及公私钥的认证命令时，自动使用key_passphrase对私钥文件进行解密，无需用户手动输入私钥密码。详情请见： <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section10698175182316">key_passphrase</a> 。</p></td></tr><tr><td rowspan="14" width="7.929207079292072%"><p><strong>其他设置</strong></p></td><td width="13.818618138186183%"><p>log_level</p></td><td width="14.988501149885018%"><p>日志级别</p></td><td width="12.258774122587743%"><p>字符串</p></td><td width="14.608539146085395%"><p>info</p></td><td width="36.39636036396361%"><p>可设置日志输出级别，对应级别类型有debug、info、warn、error。详情请见： <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1539817345376">log_level</a> 。</p></td></tr><tr><td><p>install_all</p></td><td><p>是否安装工程所有模块的依赖</p></td><td><p>布尔</p></td><td><p>true</p></td><td><p>默认为true。当设置为true或缺省时，在执行ohpm install、ohpm update、ohpm uninstall时，将会安装工程下所有模块的依赖。详情请见 <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1260011476535">install_all</a> 。</p></td></tr><tr><td><p>:_auth和:_read_auth</p></td><td><p>AccessToken配置项</p></td><td><p>字符串</p></td><td><p>无</p></td><td><p>ohpm-repo支持使用access token进行认证。详情请见 <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section74219299467">AccessToken</a> 。</p></td></tr><tr><td><p>enforce_dependency_key</p></td><td><p>开启依赖名称校验</p></td><td><p>布尔</p></td><td><p>false</p></td><td><p>默认为false。设置为true后，ohpm会校验配置的本地依赖名称与其对应的包名是否一致，若不一致会导致命令执行失败。详情请见 <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section920325116547">enforce_dependency_key</a> 。</p></td></tr><tr><td><p>ensure_dependency_include</p></td><td><p>开启依赖扫描功能</p></td><td><p>布尔</p></td><td><p>false</p></td><td><p>默认为false。从ohpm 1.7.0开始，在执行ohpm publish命令时，会检查发布包的源码中，静态导入的三方依赖是否都声明在oh-package.json5的dependencies或dynamicDependencies中。若缺少依赖声明且字段设置为false时，会提示相应告警信息；设置为true时，则会使命令执行失败并提示错误信息。详情请见 <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1291814578276">ensure_dependency_include</a> 。</p></td></tr><tr><td><p>projectPackageJson:&lt;project_root&gt;</p></td><td><p>工程oh-package.json5配置覆盖</p></td><td><p>字符串</p></td><td><p>无</p></td><td><p>用于覆盖工程根目录下oh-package.json5中的配置。</p><ul><li>配置项名称中的&lt;project_root&gt;表示工程根目录路径（根据实际情况替换为真实的工程根目录路径）。</li><li>配置项的值为指定的工程级oh-package.json5文件的路径，支持使用相对路径（当使用相对路径时，根路径为&lt;project_root&gt;）。</li></ul><p>详情请见<a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-oh-package-json5#section140251819254">.ohpmrc中projectPackageJson配置</a> 。</p></td></tr><tr><td><p>disallow_nested_package</p></td><td><p>开启包内.har/.tgz依赖</p><p>配置路径检测</p></td><td><p>布尔</p></td><td><p>false</p></td><td><p>默认为false。设置为true后，在执行prepublish/publish时，会扫描包内是否存在'./'形式配置且后缀为.har/.tgz格式的依赖，如果存在，则会使命令执行失败并提示报错信息。详情见 <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1237023983514">disallow_nested_package</a> 。</p></td></tr><tr><td><p>odm_r2_project_root</p></td><td><p>开启overrideDependencyMap中相对路径自动转换功能</p></td><td><p>布尔</p></td><td><p>false</p></td><td><p>默认为false。设置为true后，当存在overrideDependencyMap配置且其配置项对应的配置文件内存在相对路径的依赖配置时，ohpm会基于工程根路径解析来查找这些相对路径。详情见 <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section136621053184912">odm_r2_project_root</a> 。</p></td></tr><tr><td><p>enable_cross_process_lock</p></td><td><p>启用跨进程锁</p></td><td><p>布尔</p></td><td><p>false</p></td><td><p>默认为false。由于oh_modules目录结构限制，ohpm不支持在同一个工程下并行运行多个ohpm install、ohpm update或ohpm uninstall命令，若需要在同一个工程下执行多个ohpm install、ohpm update或ohpm uninstall命令，则必须将该配置设置为true，以保证这多个命令以串行的方式运行。</p></td></tr><tr><td><p>compability_log_level</p></td><td><p>兼容性字段检测日志等级</p></td><td><p>字符串</p></td><td><p>warn</p></td><td><p>默认为warn。在执行prepublish、publish命令时，ohpm会检测oh-package.json5文件中是否配置了兼容性检测需要的所有字段（'compatibleSdkVersion', 'compatibleSdkType', 'obfuscated', 'nativeComponents'），如果未配置，则会根据日志等级打印提示或报错。详情请见 <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section96369529419">compability_log_level</a> 。</p></td></tr><tr><td><p>use_stream_threshold_size</p></td><td><p>流式上传阈值</p></td><td><p>数值</p></td><td><p>5</p></td><td><p>取值范围：[0, 300]，单位mb。当publish三方库的文件体积大于此阈值时将会使用流式上传三方库，如果仓库不存在流式上传接口则自动转为Base64方式上传。</p></td></tr><tr><td><p>lockfile_stable_order</p></td><td><p>oh-package-lock.json5内容稳定排序</p></td><td><p>布尔</p></td><td><p>false</p></td><td><p>默认为false。若设置为true，会确保在oh-package.json5文件未变更时，当前已生成的oh-package-lock.json5各字段内容不变。</p></td></tr><tr><td><p>enable_unified_lockfile</p></td><td><p>lockfile合一</p></td><td><p>布尔</p></td><td><p>false</p></td><td><p>默认为false。若设置为true，会将所有模块的oh-package-lock.json5文件整合进项目下的oh-package-lock.json5。详情请见 <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section101671095818">enable_unified_lockfile</a> 。</p></td></tr><tr><td><p>enable_boost_extraction_speed</p></td><td><p>文件解压提速</p></td><td><p>布尔</p></td><td><p>false</p></td><td><p>默认为false。若设置为true，在ohpm安装时，会使用更高效的文件解压方法，该功能当前处于实验阶段，详情请见 <a href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section20410165616573">enable_boost_extraction_speed</a> 。</p></td></tr></tbody></table>
+
+## CA证书获取及配置
+
+说明
+
+CA证书的获取需要区分系统：当从Windows系统浏览器下载的证书仅适用于Windows系统，当从Mac系统浏览器中获取的证书适用于Mac系统和Linux系统。
+
+### Windows系统获取CA证书
+
+依次访问以下证书下载地址，并根据下图操作下载CA证书到本地：
+
+收起
+
+自动换行
+
+深色代码主题
+
+复制
+
+```perl
+https://ohpm.openharmony.cn/https://contentcenter-drcn.dbankcdn.cn/   //该域名用于文件资源下载，访问根路径仅可用于获取CA证书
+```
+
+访问https://ohpm.openharmony.cn/地址，下载证书，请选择保存类型为 **证书链** （访问https://contentcenter-drcn.dbankcdn.cn/ 执行相同操作）。
+
+![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171326.63196311993794968607445488519987:50001231000000:2800:E039EC66261006D780B7F82B21494683ED3FE99AED357DC0295F5AFD241E2364.png "点击放大")
+
+通过访问https://ohpm.openharmony.cn/地址获取证书openharmony.cn.crt，通过访问https://contentcenter-drcn.dbankcdn.cn/地址获取证书update.hicloud.crt，在.ohpmrc 文件中配置 ca\_files=证书路径1，证书路径2（两个文件均需配置）。
+
+收起
+
+自动换行
+
+深色代码主题
+
+复制
+
+```
+ca_files=D:\_.openharmony.cn.crt,D:\update.hicloud.crt
+```
+
+### Mac系统获取CA证书
+
+依次访问以下证书下载地址，并根据下图操作下载CA证书到本地：
+
+收起
+
+自动换行
+
+深色代码主题
+
+复制
+
+```perl
+https://ohpm.openharmony.cn/https://contentcenter-drcn.dbankcdn.cn/   //该域名用于文件资源下载，访问根路径仅可用于获取CA证书
+```
+
+访问https://ohpm.openharmony.cn/地址，下载证书，请选择保存类型为 **证书链** （访问https://contentcenter-drcn.dbankcdn.cn/ 执行相同操作）。
+
+![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171326.29156125276913514449132604639259:50001231000000:2800:1A0C789AA62FC96A5A9D4DA787A71CEE3BCDCD0C1EE21BB0FD87EB9A6B53061B.png "点击放大")
+
+通过访问https://ohpm.openharmony.cn/地址获取证书openharmony.cn.pem，通过访问https://contentcenter-drcn.dbankcdn.cn/地址获取证书update.hicloud.pem，在.ohpmrc 文件中配置 ca\_files=证书路径1，证书路径2（两个文件均需配置）。
+
+收起
+
+自动换行
+
+深色代码主题
+
+复制
+
+```
+ca_files=D:\_.openharmony.cn.pem,D:\update.hicloud.pem
+```
+
+## log\_level
+
+可设置ohpm日志输出级别，对应级别类型有debug、info、warn、error，默认为：info。开发者在执行ohpm命令时，不同日志级别的区别和效果如下所示。
+
+- debug：控制台会打印debug、info、warn、error日志。
+  ![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171326.05357207094924503027498471107613:50001231000000:2800:C18D9652E4458002DDB958013E4483DD70042BDC531FE99A8488ED924E5B648E.png)
+- info：控制台会打印info、warn、error日志。
+  ![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171326.10146265827867283196258875984123:50001231000000:2800:5A5823DEE89EFF2679813ADBE0BD6E8522D2F4560A1BCC964A0FEF61B23E03EA.png)
+- warn：控制台会打印warn、error日志。
+  ![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171326.90812217229916227010858012278436:50001231000000:2800:9303BA000983670F057916B1DFC9BD2FB272EBC62AACA8C73F50E87C5CDABDFD.png)
+- error：控制台只会打印error日志。
+  ![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171326.29231446606403962488093369657053:50001231000000:2800:F10913867C08C675FE63EE0E09B3B84F92C8D09AD1598F369B49A6044E607304.png)
+
+## install\_all
+
+在ohpm客户端1.8.0版本的.ohpmrc中支持install\_all配置，用于控制ohpm install，ohpm update，ohpm uninstall的行为，install\_all在.ohpmrc文件中设置为true或缺省时：
+
+- 使用ohpm install命令时，将安装工程下所有模块的依赖，与使用ohpm install --all行为一致；
+- 使用ohpm update时，将默认更新本模块下依赖并安装工程下所有模块的依赖，与使用ohpm update --all一致；
+- 使用ohpm uninstall时，将默认删除本模块下依赖并安装工程下所有模块的依赖，与使用ohpm uninstall --all一致。
+
+## resolve\_conflict
+
+ohpm客户端在1.5.0版本开始支持依赖版本冲突自动解决功能。只需要在.ohpmrc文件中，将resolve\_conflict配置为true或缺省，即可开启该功能。依赖冲突的处理策略为：当您的项目同时依赖了某个三方库的不同版本时，ohpm将选择其中的最高版本进行安装。
+
+注意
+
+若某个三方库同时存在远程版本和本地版本（本地文件或源码依赖），无论本地版本的版本号是否大于远程版本，ohpm的冲突处理策略都会优先选择本地版本作为待安装的版本。
+
+### 模块内依赖版本冲突
+
+![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171326.95102979354569902025150311320021:50001231000000:2800:2F40F11534573DCD82C152C6DAC94A5FA40A7DE9F319DCEFB54A9A580F3CEF6A.png)
+
+如上图所示的依赖路径中，moduleA 为您正在开发的模块，其直接依赖为 B@1.1，C@1.1。其中 B@1.1 与 C@1.1 分别依赖了 D 的两个版本 D@1.2 与 D@1.3。当您开启了依赖版本冲突自动解决功能，ohpm将会选择 D@1.3 版本作为待安装的版本，最终依赖路径被解析为下图蓝色箭头所指向的路径：
+
+![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171326.45616913587003903707862972049307:50001231000000:2800:E27033D098643814C5EE74A541DCCBFACC438A0B725C4731B9B8970BBF4F39D4.png)
+
+### 模块间依赖版本冲突
+
+![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171327.95875587331596696502231222950738:50001231000000:2800:0DAB7A66B1A4FACEC8938F4E997E8701386953F45713C46C3241116B0EA83B34.png)
+
+如上图所示的依赖路径中，moduleA、moduleB 为您同一项目下正在开发的两个模块，其中moduleA 依赖 B@1.1，moduleB 依赖 C@1.1，B@1.1 与 C@1.1 分别依赖了 D 的两个版本 D@1.2 与 D@1.3。当您开启了依赖版本冲突自动解决功能，并且您是使用 ohpm install --all 进行安装时，ohpm将会选择 D@1.3 版本作为待安装的版本，最终依赖路径被解析为下图蓝色箭头所指向的路径：
+
+![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171327.26345088450877256377236049555439:50001231000000:2800:DF431146DCDAA3ADF023CE27F0E611E008E4C64BC78785E24354C00407A9D26D.png)
+
+### 更新依赖版本的场景
+
+当您希望将您某个模块的直接依赖更新成另一个版本，如下图所示，您手动将 C@1.1 更新为 C@1.2：
+
+![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171327.12943262222305708642073906505898:50001231000000:2800:047F1C61E0A3D41C95C14A019D84FD4ADFDF4CA76E22C422A3837F99DF7F16E8.png)
+
+由于 C 更新为 C@1.2 后，不再依赖 D，若依赖 D 的版本在更新 C 版本之前已经通过 ohpm 的自动冲突处理机制锁定为 D@1.3 版本，此时 C 版本的升级将不会导致 D 的版本由 D@1.3 回退为 D@1.2，这样可以保证每一次更新都只是在上一次结果上进行影响最小的修改，最终的依赖路径将会被解析为下图蓝色箭头所指向的路径：
+
+![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171327.04187527763990946650409591501702:50001231000000:2800:78553E63B3BF18D4BA78F2DD76112BD919B467F9A85F296027CB93BA17D80E87.png)
+
+对于上述场景，如果希望D版本同时也回退至D@1.2版本，则需要在ohpm install之前执行ohpm clean命令清理各模块下的oh-package-lock.json5文件，以消除上一次安装结果的影响。
+
+### ohpm install命令带--target\_path选项时依赖冲突处理
+
+target\_path下是hvigor在构建时根据目标产物target为各模块自动生成定制的依赖配置文件（oh-package.json5），详见 [target\_path](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpm-install#section79331822125611) 。在生成的oh-package.json5中，依赖的版本部分可能包含targetName，示例："version": "1.0.0+targetName"。
+
+包含targetName信息的版本完整格式为：<major>.<minor>.<patch>\[-<pre-release>\]\[+<targetName>\]，此时冲突处理规则如下：
+
+1、<major>.<minor>.<patch>\[-<pre-release>\]部分的比较规则依然遵循上文各场景所描述的处理规则，即取版本号最大的依赖。
+
+2、当两个版本<major>.<minor>.<patch>\[-<pre-release>\]部分一致时，取尾部有\[+<targetName>\]信息的依赖。
+
+注意
+
+1、当两个版本尾部均有\[+<targetName>\]信息，且targetName不一致时，会根据<target\_path>/dependencyMap.json5中targetName是否为空进行区分处理。
+
+- 当targetName空时，打印警告提示。
+- 当targetName有值时，报错提示并中断程序。
+
+2、当两个依赖中有一个是本地依赖时，优先取本地依赖；当两个依赖均是本地依赖时，获取本地依赖包内oh-package.json5配置的version再次按照上述规则继续比较。
+
+### 限制条件说明
+
+1. 若希望解决当前项目所有模块下的依赖版本冲突，请使用ohpm install --all完成依赖安装。
+2. 若在执行ohpm update或ohpm uninstall命令后，可能会破坏项目原有的依赖版本冲突处理结果。请额外执行一次ohpm install --all命令，重新处理当前项目所有模块下的依赖版本冲突。
+3. 当本地文件（.har或.tgz后缀）依赖之间、本地源码模块依赖之间、本地文件（.har或.tgz后缀）依赖与本地源码模块依赖之间出现冲突时，ohpm自动冲突处理机制会比较该依赖内部oh-package.json5文件中version字段配置的版本号大小，版本号大的将会被安装。
+   注意
+   如难以感知本地文件或本地源码依赖中的版本号，建议使用 [overrides](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-oh-package-json5#zh-cn_topic_0000001792256137_overrides) 来处理冲突。
+
+## resolve\_conflict\_strict
+
+ohpm客户端从5.0.9版本，开始支持严格的依赖版本冲突处理机制。在.ohpmrc文件中，将resolve\_conflict\_strict配置为true开启该功能。
+
+严格模式下，当您的项目同时依赖了某个三方库的不同版本时，ohpm将按照严格模式冲突决策算法决策出最符合要求的版本进行安装，当程序不能决策出符合要求的版本时将报错。
+
+### 严格模式冲突决策算法
+
+- 同一依赖，存在一个固定版本（如：1.0.1）、多个范围版本（如：^1.0.0、~1.1.0、>1.0.0等）时，如果该固定版本在所有范围版本交集区间内，则最终安装该固定版本，否则冲突决策失败；
+- 同一依赖，仅存在多个范围版本时，如果所有范围版本存在交集，则最终安装仓库中存在且在交集区间内的最高版本；若所有范围版本不存在交集区间，则冲突决策失败；
+- 使用同一本地依赖（如：./a.har），依赖存放路径不一致时，冲突决策失败；
+- 同一依赖，同时存在本地版本（如：./a.har）与远程版本（如：^1.0.0）时，冲突决策失败；
+- 同一依赖，存在多个固定版本时，冲突决策失败。
+  ![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171327.19382071674176842213922323226676:50001231000000:2800:4CF56A6AF968D568E4F9DD00B3C6D51389F7855ACCD8B830A983FB6C3AB4F70E.png "点击放大")
+
+注意
+
+1. 严格模式下，依赖冲突决策成功时，ohpm会打印被解决冲突的依赖的警告信息，包含：依赖名称、所有冲突的版本、最终安装版本、受影响的模块列表。
+2. 严格模式下，依赖冲突决策失败时，ohpm会打印依赖冲突树并在树上高亮显示解决失败的依赖及版本和所有解决失败的依赖的错误信息，包含：依赖名称、所有冲突的版本。当依赖存在版本冲突时，可以通过 [overrides](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-oh-package-json5#zh-cn_topic_0000001792256137_overrides) 配置解决。
+
+### 示例
+
+1. 将resolve\_conflict\_strict开关设置为true：
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```bash
+   ohpm config set resolve_conflict_strict true
+   ```
+2. 在AppTest3工程根目录的oh-package.json5中配置依赖@ohos/axios：
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```bash
+   {  "modelVersion": "6.0.0",  "description": "Please describe the basic information.",  "dependencies": {    "@ohos/axios": "2.2.5"  }}
+   ```
+3. 在AppTest3工程下entry模块的oh-package.json5中配置依赖@ohos/axios：
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```bash
+   {  "name": "entry",  "version": "1.0.0",  "description": "Please describe the basic information.",  "main": "",  "author": "",  "license": "",  "dependencies": {    "@ohos/axios": "2.2.6"  }}
+   ```
+4. 在AppTest3工程下任意目录执行命令：ohpm install --all，根据严格的依赖版本冲突处理规则，此时ohpm会安装失败并打印依赖冲突树，如下所示：
+   ![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171327.43399931166073327062544064940444:50001231000000:2800:57A08177C9AC750CAEBF6443D89AF75E3D5B7687BE3AE50D111A712B4FCEB538.png)
+
+## crypto\_path
+
+ohpm客户端从5.2.0版本开始，支持对敏感配置项进行加密存储和读取。
+
+**支持加密的敏感配置项** ：
+
+| 配置项 | 说明 | 示例格式 |
+| --- | --- | --- |
+| [key\_passphrase](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section10698175182316) | 必须加密，对应 key\_path 的私钥密码 | key\_passphrase=security:xxx |
+| http\_proxy | 代理用户名密码部分可加密（username:password替换为密文） | http\_proxy=http://security:xxx@proxy:port |
+| https\_proxy | 代理用户名密码部分可加密（username:password替换为密文） | https\_proxy=https://security:xxx@proxy:port |
+| [AccessToken](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section74219299467) | 仓库认证配置（:\_auth 和:\_read\_auth） | //<仓库地址>/:\_auth=security:xxx  //<仓库地址>/:\_read\_auth=security:xxx |
+
+用户可通过以下流程实现配置加密：
+
+1. 使用 [ohpm config encrypt](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpm-config#section1085417514102) 命令生成加密组件并对标准输入的数据加密。
+2. 在.ohpmrc 文件中配置 crypto\_path 加密组件路径和敏感配置项。
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```
+   crypto_path=D:\path\to\crypto_dirkey_passphrase=security:xxxhttp_proxy=http://security:xxx@proxy:porthttps_proxy=https://security:xxx@proxy:port//<仓库地址>/:_auth=security:xxx//<仓库地址>/:_read_auth=security:xxx
+   ```
+
+说明
+
+1、key\_passphrase 配置项必须使用密文格式配置，其余敏感配置项仍兼容明文配置。
+
+2、命令执行时，根据优先级（项目级 > 用户级.ohpmrc）获取命令所需的敏感配置项后，使用该配置项同层级的 crypto\_path 指定的加密组件进行解密。
+
+## key\_passphrase
+
+ohpm 客户端从5.2.0版本开始，支持在.ohpmrc 文件中配置 key\_passphrase 私钥密码，用于自动解密 key\_path 对应的私钥文件。
+
+- 执行 ohpm publish、ohpm unpublish 等需要认证的命令时，系统会自动使用 key\_passphrase 解密私钥，无需手动输入密码。
+- key\_passphrase 必须是通过 [ohpm config encrypt](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpm-config#section1085417514102) 命令生成的密文。
+- 需同时配置 key\_path 私钥文件路径。
+- 需同时配置 [crypto\_path](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section18322038185010) 加密组件路径，用于运行时解密 key\_passphrase。
+
+**示例**
+
+在项目级或用户级.ohpmrc 文件中配置，执行 publish 命令，用户无需手动输入密码即可完成推包操作。
+
+收起
+
+自动换行
+
+深色代码主题
+
+复制
+
+```
+key_path=:\path\to\key_filecrypto_path=D:\path\to\crypto_dirkey_passphrase=security:xxx
+```
+
+## AccessToken
+
+AccessToken是 ohpm-repo 2.1.0版本新引入的认证机制，用户通过ohpm-repo界面生成Token，并将其配置至ohpm客户端配置文件中。
+
+在与 ohpm-repo 交互时，客户端会自动附带Token进行身份验证。该Token分两种权限等级：
+
+1. 只读Token允许执行info和install操作；
+2. 读写Token除了包含只读权限外，还支持publish和unpublish操作。
+
+每位用户每种权限类型的Token最多可生成10个，首次生成时系统自动复制到剪贴板，后续不再显示完整Token内容。
+
+### 如何获取AccessToken
+
+当前AccessToken仅 ohpm-repo 支持，登录成功后，在ohpm-repo首页的右上角 > 认证管理 > AccessToken页面进行生成。 ![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171327.08036338004122026805393622925299:50001231000000:2800:AA28C3F973F14E0677F16C92103763A5266763517D11A83A61AED096EF10898F.png)
+
+### 如何配置AccessToken
+
+在".ohpmrc"文件配置示例如下：
+
+收起
+
+自动换行
+
+深色代码主题
+
+复制
+
+```ruby
+//127.0.0.1:8088/repos/ohpm/:_auth=readWriteToken//127.0.0.1:8088/repos/ohpm/:_read_auth=readOnlyToken
+```
+
+其中 ：
+
+- //127.0.0.1:8088/repos/ohpm/ 是ohpm-repo的registry地址去除协议名的部分；
+- :\_auth 和:\_read\_auth 分别代表配置为读写Token或只读Token，readWriteToken和readOnlyToken代表Token具体的值。ohpm客户端执行info、install操作会优先使用只读Token，如果只读Token不存在才会使用读写Token。ohpm客户端执行publish、unpublish操作时只会使用读写Token。每种Token最多配置三条。
+
+## enforce\_dependency\_key
+
+ohpm从1.7.0版本开始，支持在.ohpmrc文件中配置enforce\_dependency\_key，该配置项值为布尔类型，默认为false。将配置设置为true后，ohpm会校验各模块的oh-package.json5中配置的直接依赖中的本地依赖名称与其对应的包名(模块名)是否一致，若不一致会导致依赖安装失败并在错误日志中打印出不一致的依赖名称与其对应的包名(模块名)。
+
+**示例：**
+
+在MyApplication工程下存在一个名称为foo的模块，foo模块的oh-package.json5如下所示：
+
+收起
+
+自动换行
+
+深色代码主题
+
+复制
+
+```
+{  "name": "foo",  "version": "2.0.0",  "description": "Please describe the basic information.", }
+```
+
+在MyApplication工程下存在另一个名称为bar的模块，且bar模块中依赖了foo模块，bar模块的oh-package.json5如下所示：
+
+收起
+
+自动换行
+
+深色代码主题
+
+复制
+
+```
+{  "name": "bar",  "version": "1.0.0",  "description": "Please describe the basic information.",  "dependencies": {    "fee": "file:../foo"    }, }
+```
+
+如上所示，bar模块的oh-package.json5中配置了对foo模块的依赖，并为foo模块起了一个别名为fee。当在.ohpmrc中将enforce\_dependency\_key配置为true时：
+
+收起
+
+自动换行
+
+深色代码主题
+
+复制
+
+```
+enforce_dependency_key=true
+```
+
+此时在MyApplication下执行ohpm install --all命令将打印如下错误日志，同时会中断命令的执行：
+
+收起
+
+自动换行
+
+深色代码主题
+
+复制
+
+```
+ohpm ERROR: local dependency "fee" found in "D:\DevecostudioProjects\MyApplication2\bar\oh-package.json5" does not match the actual name "foo" of its oh-package.json5ohpm ERROR: Install failed, detail: There are some dependency names that are inconsistent with the actual package names.
+```
+
+若没有配置enforce\_dependency\_key或将其配置为false时，命令将不会被中断，同时上述错误日志的日志级别将会下调为告警日志：
+
+收起
+
+自动换行
+
+深色代码主题
+
+复制
+
+```
+ohpm WARN: local dependency "fee" found in "D:\DevecostudioProjects\MyApplication2\bar\oh-package.json5" does not match the actual name "foo" of its oh-package.json5
+```
+
+建议在.ohpmrc文件中配置enforce\_dependency\_key为true，禁止以别名的方式配置本地依赖，避免出现如下场景：
+
+基于上述示例，在MyApplication下真的存在一个名称为fee的模块，且该模块的版本号小于foo模块，fee模块的oh-package.json5如下所示：
+
+收起
+
+自动换行
+
+深色代码主题
+
+复制
+
+```
+{  "name": "fee",  "version": "1.0.0",  // 小于foo的版本号2.0.0  "description": "Please describe the basic information.", }
+```
+
+且entry模块中同时依赖了fee与bar，entry模块的oh-package.json5依赖配置如下所示：
+
+收起
+
+自动换行
+
+深色代码主题
+
+复制
+
+```
+{  "name": "entry",  "version": "1.0.0",  "dependencies": {    "fee": "file:../fee",    "bar": "file:../bar"    }, }
+```
+
+此时在entry的依赖树中，依赖fee存在两个版本：一个别名为fee的foo模块，一个名称为fee的fee模块，若此时开启了 [resolve\_conflict](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section368717475562) ，由于fee模块的实际版本号为1.0.0要小于foo模块的版本号2.0.0，在执行ohpm install时将只会在entry模块的oh\_modules下安装以fee为别名的foo模块，而实际的fee模块则不会被安装，如下图所示：
+
+![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171327.74461978149744133018531193544262:50001231000000:2800:39259E2C1996E0FE625DB2964B1BF64BECABC8B818C7EB493329F6A5C5DBE91A.png "点击放大")
+
+在entry的oh\_modules下会生成一个名称为fee的软链接，该链接却指向foo模块的实际路径：
+
+![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171327.01710639429210991033100435125111:50001231000000:2800:5E8124066742B890A4E70DF9C02DD8797A69C902DE9B4BFD34E6756BCAF5ED35.png "点击放大")
+
+如果entry实际希望依赖的是真实的fee模块而不是foo模块，则此时会导致entry无法编译成功。
+
+注意
+
+1、从ohpm客户端5.0.7开始，若项目级build-profile.json5文件中strictMode字段下配置了useNormalizedOHMUrl开关且useNormalizedOHMUrl=true，则该配置优先级高于enforce\_dependency\_key，如果ohpm检测到依赖别名与oh-package.json5中name不一致时，会报错提示并中止程序执行；若未配置useNormalizedOHMUrl或useNormalizedOHMUrl=false时，是否校验别名一致性则根据enforce\_dependency\_key配置决定。
+
+2、项目级build-profile.json5文件中，products节点下任意product字段配置了useNormalizedOHMUrl=true，则ohpm中useNormalizedOHMUrl开关会被设置为true，即ohpm检测到项目中依赖别名与oh-package.json5中name不一致时，会报错提示并中止程序执行。
+
+## ensure\_dependency\_include
+
+ohpm从1.7.0版本开始，支持在.ohpmrc文件中配置ensure\_dependency\_include，该配置项值为布尔类型，默认为false。
+
+在ohpm prepublish/publish时，ohpm会扫描待发布包的内容，如果代码中import了某个包的内容，但相应的包没有配置在dependencies/dynamicDependencies中，即如果该配置项的值为true，则ohpm会打印错误信息并中断执行；否则，ohpm只会打印告警提示。
+
+例如，test.har包的代码中import了@ohos/hypium包，但test.har的oh-package.json5的dependencies中未配置@ohos/hypium依赖。下面就ensure\_dependency\_include开关为true/false时ohpm publish的行为进行举例说明。
+
+### 示例1
+
+1. 将ensure\_dependency\_include开关置为false：
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```bash
+   ohpm config set ensure_dependency_include false
+   ```
+2. 发布test.har包。
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```bash
+   ohpm publish test.har
+   ```
+3. 当ensure\_dependency\_include=false时，发布完成后将打印告警提示。
+   ![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171327.95046035728107399754349181126883:50001231000000:2800:BF93EF23F8507B137B7EC5F07FA633B1D8569EE91AB2E3295F673FA4B6C18557.png)
+
+### 示例2
+
+1. 将ensure\_dependency\_include开关置为true：
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```bash
+   ohpm config set ensure_dependency_include true
+   ```
+2. 发布test.har包。
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```bash
+   ohpm publish test.har
+   ```
+3. ![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171327.70020250019811506036749812994917:50001231000000:2800:F86E10FD1215A703F22CB4372FF090BB0D0187011ED564A23C9FE52D3A28ED9B.png)
+
+## disallow\_nested\_package
+
+ohpm从1.8.0版本开始，支持在.ohpmrc文件中配置disallow\_nested\_package，该配置项值为布尔类型，默认为false。在ohpm prepublish/publish时，ohpm会扫描待发布包的dependencies和dynamicDependencies依赖配置，如果依赖配置中存在相对路径或绝对路径配置的.har、.tgz依赖且disallow\_nested\_package开关为true，则ohpm会报错提示。
+
+### 示例
+
+1. lib\_nested.har包的dependencies中配置了如下依赖：
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```
+   {  "dependencies": {    "liblib_nested.so": "file:./src/main/cpp/types/liblib_nested",    "hsp": "./libs/hsp-default.tgz",    "lib_har": "./libs/lib_har.har"  }}
+   ```
+2. 将disallow\_nested\_package 开关置为true。
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```bash
+   ohpm config set disallow_nested_package true
+   ```
+3. 发布lib\_nested.har。
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```
+   ohpm publish lib_nested.har
+   ```
+4. ![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171328.84992013606838700841366982609837:50001231000000:2800:A4A47B7C1CA5D1ACAFEE6F67F396B7F269AA4AD54EC8BA0426B5D87FA61D75FD.png)
+
+## odm\_r2\_project\_root
+
+odm\_r2\_project\_root是ohpm客户端1.8.0新增的开关配置，默认为false，可以通过config命令或直接在.ohpmrc文件中修改其值。
+
+当该配置为true时，若在overrideDependencyMap中配置的依赖项替换文件中存在以相对路径配置的本地依赖项时，在ohpm运行时会基于工程根路径来查找这些本地依赖项。
+
+示例：
+
+1. .ohpmrc中开启odm\_r2\_project\_root：
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```
+   odm_r2_project_root=true
+   ```
+2. overrideDependencyMap配置示例：
+   在工程根目录下的oh\_package.json5中增加overrideDependencyMap配置，如下：
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```
+   {  "overrideDependencyMap": {     "lib1": "lib1-override-dep-map.json5",       "lib2": "lib2-override-dep-map.json5"  }}
+   ```
+3. 依赖项"lib1"的依赖项替换文件lib1-override-dep-map.json5示例：
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```
+   {  "dependencies": {    "@ohos/test": "file:./test.har"  }}
+   ```
+
+如上第3步所示，当odm\_r2\_project\_root开关设置为true时，在ohpm运行时会以工程根目录为起点查找"./test.har"，比如：工程根路径为：D:\\path\\to\\MyProject，在ohpm运行时解析得到test.har的绝对路径为：D:\\path\\to\\MyProject\\test.har。
+
+## compability\_log\_level
+
+ohpm客户端从5.0.1开始新增开关配置'compability\_log\_level'字段，用于控制在缺少兼容性检测需要的字段时ohpm的处理逻辑。
+
+compability\_log\_level字段默认赋值为'warn'，可配置的日志等级请见 [开关配置项说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section139481140114517) 。
+
+在执行prepublish、publish命令时，ohpm会检测oh-package.json5文件中是否配置了兼容性检测需要的所有字段（'compatibleSdkVersion', 'compatibleSdkType', 'obfuscated', 'nativeComponents'），详见 [模块级oh-package.json5字段说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-oh-package-json5#zh-cn_topic_0000001792256137_oh-packagejson5-%E5%AD%97%E6%AE%B5%E8%AF%B4%E6%98%8E) ，下面统称 '兼容性字段'，如果未配置，则会根据日志等级打印提示或报错。
+
+### 开关配置项说明
+
+- close：关闭功能，不主动检测兼容性字段。
+- info：检测到未配置的兼容性字段时，打印info日志。
+- warn：检测到未配置的兼容性字段时，打印警告日志。
+- error：检测到未配置的兼容性字段时，打印报错提示并中断程序。
+
+## enable\_unified\_lockfile
+
+ohpm客户端从5.1.1开始新增开关配置enable\_unified\_lockfile字段。启用此特性后，ohpm将自动整合项目中所有子模块的oh-package-lock.json5文件，统一生成至项目根目录的oh-package-lock.json5文件中。
+
+启用enable\_unified\_lockfile=true后，项目级统一管理lockfile锁文件，针对模块间存在重复依赖的场景，显著减少ohpm install耗时，优化构建流程。
+
+注意
+
+启用enable\_unified\_lockfile=true后，原分散在各模块下的.hsp依赖安装目录将统一迁移至项目根目录。在流水线上开启此特性时，需搭配配套的hvigor使用。
+
+## enable\_boost\_extraction\_speed
+
+ohpm客户端从5.3.0开始新增开关配置enable\_boost\_extraction\_speed字段。ohpm安装时涉及对.har/.tgz三方包文件的解压和遍历，启用此特性后，将使用高性能方法进行解压和遍历，当工程中存在大文件依赖时，可以显著减少ohpm install耗时。该功能当前处于实验阶段，暂不支持解压包含软链接的三方包文件。
+
+## enable\_lock\_inner\_pkg\_version
+
+ohpm客户端从5.3.1开始新增开关配置enable\_lock\_inner\_pkg\_version字段。默认为true，若设置为false，在ohpm安装时，不会将依赖内部的.har或.tgz子依赖的版本保存至oh-package-lock.json5，以防oh-package-lock.json5中保存不存在的路径导致二次安装报错。
+
+如下图所示，蓝色箭头标识最终要安装的依赖，安装的依赖D@1.0.0来自依赖B@1.0.0（依赖名称和依赖版本相同的依赖会被定性为相同依赖，最终安装哪个由依赖构建先后顺序决定）, 因B@1.0.0并没有安装，但oh-package-lock.json5中锁定了依赖D的版本，在二次安装时会爆出D的依赖路径不存在错误，此时需要将该开关设置为false。
+
+![](https://alliance-communityfile-drcn.dbankcdn.com/FileServer/getFile/cmtyPub/011/111/111/0000000000011111111.20251031171328.84386332953596857717034267002567:50001231000000:2800:2EAFB44CFC666CFD9729DFEFF07532924ED3F8ACD53CC1DBAC47F4D641A64525.png)
+
+**oh-package-lock.json5示例**
+
+1. 生成library.har，oh-package.json5如下。
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```
+   {  "name": "library",  "version": "1.0.0",  "description": "Please describe the basic information.",  "author": "",  "license": "Apache-2.0",  "dependencies": {    "inner": "./libs/inner.har"  },  "types": "Index.d.ets",  "artifactType": "obfuscation",  "compatibleSdkVersion": 21,  "compatibleSdkType": "HarmonyOS",  "obfuscated": false}
+   ```
+2. entry依赖library.har，oh-package.json5如下。
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```
+   {  "name": "entry",  "version": "1.0.0",  "description": "Please describe the basic information.",  "main": "",  "author": "",  "license": "",  "dependencies": {    "library": "./library.har"  }}
+   ```
+3. .ohpmrc中配置开关：enable\_lock\_inner\_pkg\_version=false，工程任意目录下执行命令：ohpm install --all，此时生成的entry/oh-package-lock.json5中不会锁定内部包inner的版本，如下所示。
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```
+   {  ......  "specifiers": {    "library@library.har": "library@library.har"  },  "packages": {    "library@library.har": {      "name": "",      "version": "1.0.0",      "integrity": "",      "resolved": "",      "registryType": "local",      "dependencies": {        "inner": "./libs/inner.har"      }    }  }}
+   ```
+   enable\_lock\_inner\_pkg\_version=true时，entry/oh-package-lock.json5结果如下：
+   收起
+   自动换行
+   深色代码主题
+   复制
+   ```
+   {  ......  "specifiers": {    "inner@../oh_modules/.ohpm/library@85ursk4cfzbgycewlyxweed+cyyeeixxig5mlazoo+g=/oh_modules/library/libs/inner.har": "inner@../library/libs/inner.har",    "library@library.har": "library@library.har"  },  "packages": {    "inner@../library/libs/inner.har": {      "name": "inner",      "version": "1.0.0",      "registryType": "local"    },    "library@library.har": {      "name": "library",      "version": "1.0.0",      "registryType": "local",      "dependencies": {        "inner": "./libs/inner.har"      }    }  }}
+   ```
+
+本文导读
+
+[描述](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#zh-cn_topic_0000001792216397_%E6%8F%8F%E8%BF%B0)
+
+[文件](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#zh-cn_topic_0000001792216397_%E6%96%87%E4%BB%B6)
+
+[注释](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#zh-cn_topic_0000001792216397_%E6%B3%A8%E9%87%8A)
+
+[更新配置](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#zh-cn_topic_0000001792216397_%E6%9B%B4%E6%96%B0%E9%85%8D%E7%BD%AE)
+
+[默认配置项](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#zh-cn_topic_0000001792216397_%E9%BB%98%E8%AE%A4%E9%85%8D%E7%BD%AE%E9%A1%B9)
+
+[CA证书获取及配置](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#zh-cn_topic_0000001792216397_ca%E8%AF%81%E4%B9%A6%E8%8E%B7%E5%8F%96%E5%8F%8A%E9%85%8D%E7%BD%AE)
+
+[Windows系统获取CA证书](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1462481834315)
+
+[Mac系统获取CA证书](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section919553211439)
+
+[log\_level](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1539817345376)
+
+[install\_all](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1260011476535)
+
+[resolve\_conflict](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section368717475562)
+
+[模块内依赖版本冲突](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1623415477574)
+
+[模块间依赖版本冲突](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1954921245818)
+
+[更新依赖版本的场景](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section4472961801)
+
+[ohpm install命令带--target\_path选项时依赖冲突处理](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section135625578279)
+
+[限制条件说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1467417199016)
+
+[resolve\_conflict\_strict](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1942983310492)
+
+[严格模式冲突决策算法](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section17250143783314)
+
+[示例](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section7856649153311)
+
+[crypto\_path](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section18322038185010)
+
+[key\_passphrase](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section10698175182316)
+
+[AccessToken](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section74219299467)
+
+[如何获取AccessToken](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1662954384815)
+
+[如何配置AccessToken](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section613915915011)
+
+[enforce\_dependency\_key](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section920325116547)
+
+[ensure\_dependency\_include](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1291814578276)
+
+[示例1](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section12604144912328)
+
+[示例2](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section169021083316)
+
+[disallow\_nested\_package](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1237023983514)
+
+[示例](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1235774719372)
+
+[odm\_r2\_project\_root](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section136621053184912)
+
+[compability\_log\_level](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section96369529419)
+
+[开关配置项说明](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section139481140114517)
+
+[enable\_unified\_lockfile](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section101671095818)
+
+[enable\_boost\_extraction\_speed](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section20410165616573)
+
+[enable\_lock\_inner\_pkg\_version](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-ohpmrc#section1540414484222)

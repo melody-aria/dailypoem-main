@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "每日精选古诗词，与你共赏风雅"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "今日诗词主界面"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "清辞"
+    }
+  ]
+}

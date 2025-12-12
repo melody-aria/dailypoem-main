@@ -1,0 +1,56 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "storeFile": "D:/workspace/ideaproject/shicikey/shici_apps.p12",
+          "storePassword": "00000019B8DAC7CC8E2B4B2BC7770916AE99AA0A6366D70A839C1C51D0991EC9584FAE810E49023CCA",
+          "keyAlias": "shici",
+          "keyPassword": "000000190F26230DFC4F3094CA86D8B39CFCF26ECB364B87B6015985BF7B2966602509EFA0C4FD3EE4",
+          "signAlg": "SHA256withECDSA",
+          "profile": "D:/workspace/ideaproject/shicikey/qingciRelease.p7b",
+          "certpath": "D:/workspace/ideaproject/shicikey/Release_Cert.cer"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "6.0.0(20)",
+        "compatibleSdkVersion": "6.0.0(20)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
